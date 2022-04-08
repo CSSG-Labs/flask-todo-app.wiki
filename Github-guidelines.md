@@ -57,4 +57,4 @@ _todo..._
 
 ## Join us
 
-We are discussing this project on [discord](https://discord.gg/UbryCeN3U8)
+We are discussing this project on [discord](#) _todo: ask server owner whether discord invite should be posted here_
