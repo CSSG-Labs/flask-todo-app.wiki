@@ -27,9 +27,29 @@
 
 _todo..._
 
-## Running app
+## Development Environment Setup
 
-_todo..._
+_Instructions are written with Windows vscode users in mind..._
+
+- Create virtual environment
+  - `python -m venv .venv`
+- Add path to python interpreter from new virtual environment to IDE
+  - Open command palette: `CTRL-SHIFT-P`
+  - Type and select `Python: Select Interpreter` option
+  - Select `python.exe` file inside the `venv` folder
+  - Close terminal and relaunch
+  - Verify `venv` is activated by seeing `(.venv)` prompt in terminal 
+- Install project dependencies
+  - `pip install -r requirements.txt`
+
+### Running app
+
+- Set `FLASK_APP` env variable
+  - `set FLASK_APP=run.py`
+- Set `FLASK_ENV` env variable
+  - `set FLASK_ENV=development`
+- Run app
+  - `flask run`
 
 ## Testing
 
