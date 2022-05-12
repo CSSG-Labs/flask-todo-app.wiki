@@ -1,80 +1,44 @@
-# Contributing
+# Github Guidelines
 
-## How to participate
+_This guide is designed for those using git on a unix-based terminal_
 
-1. Assign yourself to an open git issue
-    - To suggest a new feature or bugfix:
-      - Check it does not already exist first! If it doesn't then:
-      - Open github issue
-      - Label it accordingly
-      - Discuss with project members on discord or through github
-2. Create a branch with `<issue-number>-<branch-descriptor>` naming scheme [ *(see article)*](https://deepsource.io/blog/git-branch-naming-conventions/)
-3. Work on assigned issue
-    - Try not to go outside the scope of the git issue
-      - discuss with project members if you end up having to implement new features outside of the original scope
-4. Sync branch with dev
-5. Create remote branch and push to that branch
-6. Start the [pull request process](#pull-request=process)
+## Pulling PR into local workspace for review
 
-## Git workflow: Issue branch workflow
+_Problem:_ Need to save your work in your own local repository and pull a pull review request to do a review of the code
 
-- Branches are created from issues/ tasks
-- Branches have the same name of its issue id#
-- One Branch per issue and one issue per branch
-- see [article](https://medium.com/flexisaf/git-workflow-for-your-project-3d9dbdc5f8e2)
+_Notes are based on this [article](https://bocoup.com/blog/git-workflow-walkthrough-reviewing-pull-requests-local)_
+- Save your work (two methods)
+  - Commit your work
+    - commits are for changes that you want to push to production eventually
+    ```bash
+    # Stage ALL changes for commit
+    git add .
+    # Commit your work
+    git commit -m "Description of the changes..."
+    ```
+  - Stash your work
+    - stashes are for local changes that you want to save temporarily because you need to work on another branch or for some other reason that requires you to leave the branch
+    ```bash
+    # stashes all uncommitted changes
+    # NOTE: it does not save untracked or ignored files
+    git stash save "Description of the changes..."
+    # to commit your changes later (not sure about this)
+    git stash pop
+    ```
 
-## Coding Style
+- Pull Down PR branch
+  - This is where you pull a read-only copy of the Pull Request so you can review it and run it on your computer
+  ```bash
+  # ID - numerical ID assigned to the PR; found in the PR URL or on top of the PR page
+  # BRANCHNAME - the name you want to use for the branch you are creating to review the PR
+  git fetch origin pull/ID/head:BRANCHNAME
+  # Switch to the newly fetched PR branch
+  git checkout BRANCHNAME
+  ```
 
-_todo..._
-
-## Development Environment Setup
-
-_Instructions are written with Windows vscode users in mind..._
-
-- Create virtual environment
-  - `python -m venv .venv`
-- Add path to python interpreter from new virtual environment to IDE
-  - Open command palette: `CTRL-SHIFT-P`
-  - Type and select `Python: Select Interpreter` option
-  - Select `python.exe` file inside the `venv` folder
-  - Close terminal and relaunch
-  - Verify `venv` is activated by seeing `(.venv)` prompt in terminal 
-- Install project dependencies
-  - `pip install -r requirements.txt`
-
-### Running app
-
-- Set `FLASK_APP` env variable
-  - `set FLASK_APP=run.py`
-- Set `FLASK_ENV` env variable
-  - `set FLASK_ENV=development`
-- Run app
-  - `flask run`
-
-## Testing
-
-todo...
-
-## Pull Request Process
-
-1. Create branch with correct naming scheme (see [section](#how-to-participate))
-2. Ensure code is working properly and passed all tests (see [section](#testing))
-3. Open PR (against dev branch)
-4. Code review must be completed by running the code and tests, and ensuring code meets our coding standards (see [section](#coding-style))
-    - *review is not necessary if PR is related to documentation or project maintenance*
-5. Upon approving PR:
-    - Close the github issue that the PR for
-    - Delete PR branch
-    - Merge PR into `dev` branch (*just merge PR to main if its related to documenation or project maintenance*)
-
-## Deployment
-
-_todo..._
-
-## Code of Conduct
-
-*See [Contributors Covenant](https://www.contributor-covenant.org/version/2/0/code_of_conduct/code_of_conduct.txt)*
-
-## Join us
-
-We are discussing this project on [discord](#) _todo: ask server owner whether discord invite should be posted here_
+- Review Pull Request
+  - Run application to ensure it works
+  - Run any tests if available
+  - Verify Pull Request successfully solves the git issue its based on
+  - Submit your review and approve or deny the PR on github
+  - Delete PR branch and return your workspace to its original state (`git checkout ...` or `git stash pop`)
