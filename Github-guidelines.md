@@ -15,6 +15,7 @@ _Notes are based on this [article](https://bocoup.com/blog/git-workflow-walkthro
     ```bash
     # Stage ALL changes for commit
     git add .
+
     # Commit your work
     git commit -m "Description of the changes..."
     ```
@@ -36,6 +37,7 @@ _Notes are based on this [article](https://bocoup.com/blog/git-workflow-walkthro
   # ID - numerical ID assigned to the PR; found in the PR URL or on top of the PR page
   # BRANCHNAME - the name you want to use for the branch you are creating to review the PR
   git fetch origin pull/ID/head:BRANCHNAME
+
   # Switch to the newly fetched PR branch
   git checkout BRANCHNAME
   ```
