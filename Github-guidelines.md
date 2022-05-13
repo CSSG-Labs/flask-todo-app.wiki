@@ -21,6 +21,7 @@ _Notes are based on this [article](https://bocoup.com/blog/git-workflow-walkthro
     ```bash
     # stashes all uncommitted changes
     # NOTE: it does not save untracked or ignored files
+    #   use `git stash -all save "..."` to stash all changes
     git stash save "Description of the changes..."
     # to commit your changes later (not sure about this)
     git stash pop
